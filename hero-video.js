@@ -8,9 +8,20 @@
   v.poster = name + '-start.jpg';
   v.src = name + '.mp4';
 
-  var held = document.body.classList.contains('loading'), onScreen = true;
+  var held = document.body.classList.contains('loading'), onScreen = true, userPaused = false;
+  // pause/play button: once the visitor pauses, the video stays paused until they press play again
+  var btn = document.getElementById('heroVideoToggle');
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      btn.classList.toggle('is-paused', userPaused);
+      btn.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
+      sync();
+    });
+  }
   function sync() {
-    if (!held && onScreen && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (!userPaused && !held && onScreen && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     else v.pause();
   }
   if (held) {

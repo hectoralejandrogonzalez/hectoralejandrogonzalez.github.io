@@ -16,6 +16,19 @@
   position: absolute; top: 0; right: var(--gutter); width: calc(var(--name-box-width) - var(--gutter)); height: var(--name-box-height);
   display: flex; align-items: flex-start; justify-content: center; z-index: 2;
 }
+/* pause/play button for the background video (bottom right of the table area); only shown when the video plays */
+.video-toggle {
+  position: absolute; right: calc(var(--gutter) + 4px); bottom: 14px; z-index: 3;
+  width: 40px; height: 40px; padding: 0; display: grid; place-items: center;
+  border: 1px solid rgba(245, 240, 238, .28); border-radius: 50%;
+  background: rgba(11, 9, 9, .55); color: var(--text); cursor: pointer;
+  opacity: .7; transition: opacity .3s, border-color .3s, background .3s;
+}
+.video-toggle:hover, .video-toggle:focus-visible { opacity: 1; border-color: var(--text); background: rgba(11, 9, 9, .8); }
+.video-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+.video-toggle .i-play, .video-toggle.is-paused .i-pause { display: none; }
+.video-toggle.is-paused .i-play { display: block; }
+.video-toggle[hidden] { display: none; }
 @media (max-width: 760px) {
   /* phones: as on computers, the name sits over the dark top right of the table; the phone video is taller,
      with the magazine and its light at the lower left */
